@@ -1,0 +1,79 @@
+====================================================================
+WATER TARIFF CALCULATOR - SAMPLE INPUTS & EXPECTED OUTPUTS
+====================================================================
+
+1. VALID TEST CASES
+-------------------
+
+Test Case 1 (Given Water Tariff Expression):
+Input:    40 5 * 12 3 / + 6 -
+Expected: 198
+Explanation:
+  40 * 5 = 200
+  12 / 3 = 4
+  200 + 4 = 204
+  204 - 6 = 198
+
+Test Case 2:
+Input:    10 20 +
+Expected: 30
+Explanation:
+  Push 10, Push 20, Pop 20 (right) & 10 (left) -> 10 + 20 = 30.
+
+Test Case 3:
+Input:    50 10 -
+Expected: 40
+Explanation:
+  Push 50, Push 10, Pop 10 (right) & 50 (left) -> 50 - 10 = 40.
+
+Test Case 4:
+Input:    8 4 /
+Expected: 2
+Explanation:
+  Push 8, Push 4, Pop 4 (right) & 8 (left) -> 8 / 4 = 2.
+
+Test Case 5:
+Input:    5 3 * 2 +
+Expected: 17
+Explanation:
+  5 * 3 = 15, then 15 + 2 = 17.
+
+
+2. INVALID TEST CASES (ERROR HANDLING)
+--------------------------------------
+
+Test Case 6 (Missing Operand / Stack Underflow):
+Input:    10 +
+Expected: [Error] Missing second operand for operator '+' (stack underflow).
+Explanation:
+  Only one operand (10) is on the stack when '+' requires two operands.
+
+Test Case 7 (Extra Operands Remaining):
+Input:    10 20
+Expected: [Error] Malformed expression: 2 extra operand(s) remaining on the stack.
+Explanation:
+  Both 10 and 20 are pushed, no operator consumes them, leaving 2 items on the stack.
+
+Test Case 8 (Division by Zero):
+Input:    10 0 /
+Expected: [Error] Division by zero is not allowed (10 / 0).
+Explanation:
+  Right operand is 0 during '/', which is mathematically undefined.
+
+Test Case 9 (Invalid Token):
+Input:    10 abc +
+Expected: [Error] Invalid token 'abc'. Only integers and operators (+, -, *, /) are allowed.
+Explanation:
+  'abc' is neither a valid integer nor a supported operator.
+
+Test Case 10 (Integer Range / Arithmetic Overflow):
+Input:    2147483647 1 +
+Expected: [Error] Addition overflow (2147483647 + 1).
+Explanation:
+  Adding 1 to INT_MAX (2147483647) would cause signed integer overflow.
+
+Input:    99999999999 1 +
+Expected: [Error] Integer '99999999999' is out of supported int range (-2147483648 to 2147483647).
+Explanation:
+  strtol() detects that the operand exceeds the 32-bit int range.
+
